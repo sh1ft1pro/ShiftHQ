@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Авторство">
+  <div data-pagefind-body class="max-w-3xl mx-auto space-y-8">
+    <section class="bg-surface border border-border rounded-xl p-6 sm:p-8">
+      <h1 class="text-3xl font-bold mb-3">Привет, я shiftpro</h1>
+      <p class="text-zinc-300 leading-relaxed">
+        Занимаюсь прикладной электроникой, робототехникой, программированием десктопных и веб-инструментов, а также делаю контент по Counter-Strike 2 на YouTube. Этот портал — моя личная база знаний и медиа-лента, где всё разложено по полочкам.
+      </p>
+    </section>
+
+    <section class="grid sm:grid-cols-2 gap-4">
+      <div class="bg-surface border border-border rounded-xl p-5">
+        <h2 class="text-lg font-semibold text-white mb-2">TEAM BB · Eurobot Junior</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Участник робототехнической команды TEAM BB. Проектируем, собираем и программируем роботов для соревнований Eurobot Junior — от механики и разводки плат до алгоритмов навигации.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-border rounded-xl p-5">
+        <h2 class="text-lg font-semibold text-white mb-2">Info SOS (Архив)</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Прошлый образовательный проект — структурированный справочник и шпаргалки для быстрой подготовки к школьным предметам. Опыт его создания лёг в основу архитектуры раздела «Документация» на этом сайте.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-border rounded-xl p-6">
+      <h2 class="text-lg font-semibold mb-4">Стек и инструменты</h2>
+      <div class="flex flex-wrap gap-2 text-sm font-mono">
+        {['Python', 'C++ / Arduino', 'Astro', 'Tailwind CSS', 'HTML / JS', 'UART / Serial', 'Git & GitHub'].map((tech) => (
+          <span class="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-surface border border-border rounded-xl p-6">
+      <h2 class="text-lg font-semibold mb-4">Ссылки и контакты</h2>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <a href="https://youtube.com/@shiftpro" target="_blank" class="px-4 py-2 rounded-lg bg-red-600/20 text-red-400 border border-red-600/30 hover:bg-red-600/30">
+          YouTube-канал
+        </a>
+        <a href="https://github.com/sh1ft1pro" target="_blank" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-200 hover:bg-zinc-700">
+          GitHub
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
