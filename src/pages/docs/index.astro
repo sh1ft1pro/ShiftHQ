@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const firstDoc = docs[0];
+---
+
+<meta http-equiv="refresh" content={`0;url=${base}/docs/${firstDoc.slug}`} />
