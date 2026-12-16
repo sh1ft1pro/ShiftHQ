@@ -26,10 +26,10 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 <BaseLayout title={title}>
   <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr_200px] gap-8 items-start">
-    <aside class="lg:sticky lg:top-24 bg-surface border border-border rounded-xl p-4 space-y-5">
+    <aside class="lg:sticky lg:top-24 bg-surface border border-border rounded-xl p-4 space-y-5 shadow-sm">
       {Object.entries(sections).map(([sectionName, docs]) => (
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
             {sectionName}
           </h3>
           <ul class="space-y-1">
@@ -40,10 +40,10 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
                   <a
                     href={`${base}/docs/${doc.slug}`}
                     class:list={[
-                      'block px-2.5 py-1.5 rounded-md text-sm transition-colors',
+                      'block px-2.5 py-1.5 rounded-lg text-sm transition-colors',
                       active
-                        ? 'bg-accent/15 text-accent font-medium'
-                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50',
+                        ? 'bg-primarySoft text-primary font-semibold'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
                     ]}
                   >
                     {doc.data.title}
@@ -56,20 +56,20 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       ))}
     </aside>
 
-    <article data-pagefind-body class="min-w-0 bg-surface border border-border rounded-xl p-6 sm:p-8 prose prose-invert prose-zinc max-w-none prose-pre:bg-zinc-950 prose-pre:border prose-pre:border-zinc-800">
+    <article data-pagefind-body class="min-w-0 bg-surface border border-border rounded-xl p-6 sm:p-8 shadow-sm prose prose-slate max-w-none prose-headings:text-slate-900 prose-a:text-primary">
       <h1>{title}</h1>
       <slot />
     </article>
 
     {toc.length > 0 && (
       <aside class="hidden lg:block sticky top-24 border-l border-border pl-4">
-        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
           На этой странице
         </div>
         <ul class="space-y-2 text-sm">
           {toc.map((h) => (
             <li class={h.depth === 3 ? 'pl-3' : ''}>
-              <a href={`#${h.slug}`} class="text-zinc-400 hover:text-accent transition-colors line-clamp-2">
+              <a href={`#${h.slug}`} class="text-slate-500 hover:text-primary transition-colors line-clamp-2">
                 {h.text}
               </a>
             </li>
