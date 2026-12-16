@@ -1,1 +1,31 @@
+---
+import Header from '../components/Header.astro';
+import SearchModal from '../components/SearchModal.astro';
 
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Портал и база знаний shiftpro: робототехника, электроника, разработка и киберспорт.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | shiftpro-pro</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="bg-bg text-zinc-100 antialiased min-h-screen flex flex-col selection:bg-accent/20 selection:text-accent">
+    <Header />
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <slot />
+    </main>
+    <footer class="border-t border-border py-6 text-center text-sm text-zinc-500">
+      © {new Date().getFullYear()} shiftpro-pro · Собрано на Astro
+    </footer>
+    <SearchModal />
+  </body>
+</html>
