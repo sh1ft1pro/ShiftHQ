@@ -7,24 +7,42 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Портал и база знаний shiftpro: робототехника, электроника, разработка и киберспорт.' } = Astro.props;
+const {
+  title,
+  description = 'Официальный портал sh1ft1pro: новости киберспорта (CS2, NEXUS CEC), инженерные разработки (Team Big Brains, Евробот) и документация.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
-<html lang="ru" class="dark">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | shiftpro-pro</title>
+    <title>{title} — sh1ft1pro</title>
     <meta name="description" content={description} />
   </head>
-  <body class="bg-bg text-zinc-100 antialiased min-h-screen flex flex-col selection:bg-accent/20 selection:text-accent">
+  <body class="bg-bg text-slate-900 antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-primary">
     <Header />
     <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <slot />
     </main>
-    <footer class="border-t border-border py-6 text-center text-sm text-zinc-500">
-      © {new Date().getFullYear()} shiftpro-pro · Собрано на Astro
+    <footer class="border-t border-border bg-surface py-8 mt-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <div class="flex items-center gap-2 font-medium text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span>sh1ft1pro · Медиа и инженерный портал</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href={`${base}/news`} class="hover:text-primary transition-colors">Новости</a>
+          <a href={`${base}/articles`} class="hover:text-primary transition-colors">Статьи</a>
+          <a href={`${base}/docs`} class="hover:text-primary transition-colors">Документация</a>
+          <a href={`${base}/about`} class="hover:text-primary transition-colors">Об авторе</a>
+          <a href="https://t.me/code_numic" target="_blank" rel="noopener" class="hover:text-primary transition-colors">Telegram</a>
+          <a href="https://twitch.tv/sh1ft1pro" target="_blank" rel="noopener" class="hover:text-primary transition-colors">Twitch</a>
+        </div>
+        <div>© {new Date().getFullYear()} sh1ft1pro</div>
+      </div>
     </footer>
     <SearchModal />
   </body>
