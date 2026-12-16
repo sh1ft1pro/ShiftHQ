@@ -1,9 +1,147 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
-const firstDoc = docs[0];
+
+const news = (await getCollection('news')).map((item) => ({
+  type: 'Новости',
+  badgeColor: 'text-blue-700 bg-blue-50 border-blue-200',
+  title: item.data.title,
+  summary: item.data.summary,
+  date: item.data.date,
+  href: `${base}/news/${item.slug}`,
+}));
+
+const articles = (await getCollection('articles')).map((item) => ({
+  type: 'Статьи',
+  badgeColor: 'text-indigo-700 bg-indigo-50 border-indigo-200',
+  title: item.data.title,
+  summary: item.data.summary,
+  date: item.data.date,
+  href: `${base}/articles/${item.slug}`,
+}));
+
+const docs = (await getCollection('docs'))
+  .filter((item) => item.data.date)
+  .map((item) => ({
+    type: 'База знаний',
+    badgeColor: 'text-slate-700 bg-slate-100 border-slate-200',
+    title: item.data.title,
+    summary: `Раздел: ${item.data.section}`,
+    date: item.data.date!,
+    href: `${base}/docs/${item.slug}`,
+  }));
+
+const feed = [...news, ...articles, ...docs]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 15);
 ---
 
-<meta http-equiv="refresh" content={`0;url=${base}/docs/${firstDoc.slug}`} />
+<BaseLayout title="Главная">
+  <!-- Верхний информационный блок портала -->
+  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 mb-8 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primarySoft text-primary text-xs font-semibold mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Официальный информационный портал
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-2">
+          Киберспорт, инженерная робототехника и разработка
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Актуальные новости команды <strong class="text-slate-900">NEXUS CEC</strong> по CS2, отчёты инженерного состава <strong class="text-slate-900">Team Big Brains</strong> (Евробот), технические статьи и документация по проектам.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href={`${base}/news`} class="px-4 py-2.5 rounded-xl bg-primary hover:bg-primaryHover text-white text-sm font-medium transition-colors shadow-sm">
+          Читать новости
+        </a>
+        <a href={`${base}/about`} class="px-4 py-2.5 rounded-xl bg-bg hover:bg-slate-200/70 text-slate-800 border border-border text-sm font-medium transition-colors">
+          Профиль и достижения
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Основная сетка: Лента + Правая колонка -->
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start">
+    <section>
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 border-l-4 border-primary pl-3">
+          Последние публикации
+        </h2>
+        <span class="text-xs font-medium text-slate-500">Обновляется ежедневно</span>
+      </div>
+
+      <div class="space-y-4">
+        {feed.map((post) => (
+          <a
+            href={post.href}
+            class="block p-5 sm:p-6 rounded-xl bg-surface border border-border hover:border-blue-300 hover:shadow-md transition-all group"
+          >
+            <div class="flex items-center gap-3 text-xs mb-2.5">
+              <span class={`px-2.5 py-0.5 rounded-md border font-semibold ${post.badgeColor}`}>
+                {post.type}
+              </span>
+              <time class="text-slate-500 font-medium">
+                {post.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </time>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors">
+              {post.title}
+            </h3>
+            <p class="text-sm text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">{post.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Боковая панель редакции / автора -->
+    <aside class="space-y-6 lg:sticky lg:top-24">
+      <div class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+        <div class="flex items-center gap-3.5 mb-3">
+          <div class="w-11 h-11 rounded-xl bg-primarySoft text-primary font-bold flex items-center justify-center border border-blue-100">
+            SP
+          </div>
+          <div>
+            <div class="font-bold text-slate-900">sh1ft1pro</div>
+            <div class="text-xs text-slate-500">Капитан NEXUS CEC · Team Big Brains</div>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          Чемпион Москвы по электронике, участник соревнований Евробот-Россия 2025–2026 и капитан состава NEXUS CEC по Counter-Strike 2.
+        </p>
+        <div class="space-y-2 text-sm">
+          <a href="https://t.me/code_numic" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-primarySoft text-primary font-medium hover:bg-blue-100 transition-colors">
+            <span>Telegram-канал</span>
+            <span>→</span>
+          </a>
+          <a href="https://twitch.tv/sh1ft1pro" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-bg text-slate-700 border border-border font-medium hover:bg-slate-100 transition-colors">
+            <span>Прямые эфиры Twitch</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Ключевые направления</h3>
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex items-center justify-between">
+            <span>CS2 / Киберспорт</span>
+            <span class="text-xs font-semibold text-primary bg-primarySoft px-2 py-0.5 rounded">NEXUS CEC</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>Робототехника</span>
+            <span class="text-xs font-semibold text-primary bg-primarySoft px-2 py-0.5 rounded">Евробот</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>Разработка</span>
+            <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">C++ / Python</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
