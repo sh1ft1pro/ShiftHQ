@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = 'Официальный портал sh1ft1pro: новости киберспорта (CS2, NEXUS CEC), инженерные разработки (Team Big Brains, Евробот) и документация.',
+  description = ''Официальный информационный и инженерный портал команды Team BB: робототехника, Евробот, разработки и новости.'',
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} — sh1ft1pro</title>
+    <title>{title} — Team BB</title>
     <meta name="description" content={description} />
   </head>
   <body class="bg-bg text-slate-900 antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-primary">
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
         <div class="flex items-center gap-2 font-medium text-slate-700">
           <span class="w-2 h-2 rounded-full bg-primary"></span>
-          <span>sh1ft1pro · Медиа и инженерный портал</span>
+          <span>Team BB · Официальный портал</span>
         </div>
         <div class="flex flex-wrap items-center gap-5">
           <a href={`${base}/news`} class="hover:text-primary transition-colors">Новости</a>
@@ -41,7 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <a href="https://t.me/code_numic" target="_blank" rel="noopener" class="hover:text-primary transition-colors">Telegram</a>
           <a href="https://twitch.tv/sh1ft1pro" target="_blank" rel="noopener" class="hover:text-primary transition-colors">Twitch</a>
         </div>
-        <div>© {new Date().getFullYear()} sh1ft1pro</div>
+        <div>© {new Date().getFullYear()} Team BB</div>
       </div>
     </footer>
     <SearchModal />
