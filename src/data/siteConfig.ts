@@ -27,7 +27,7 @@ export const siteConfig = {
       { name: 'sh1ro', channel: 'sh1ro', role: 'Team Spirit', viewers: '9.2K' },
       { name: 'm0NESY', channel: 'm0nesyof', role: 'Pro Player', viewers: '14.1K' },
       { name: 'ESL CS', channel: 'esl_csgo', role: 'Tournament', viewers: '42.0K' },
-      { name: 'BLAST', channel: 'blastpremier', role: 'Broadcast', viewers: '27.6K' },
+      { name: 'PGL', channel: 'pgl', role: 'Broadcast', viewers: '27.6K' },
     ] as StreamerItem[],
   },
   profile: {
