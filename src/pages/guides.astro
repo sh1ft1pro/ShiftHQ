@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = (await getCollection('guides')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const renderedGuides = await Promise.all(
+  guides.map(async (g) => {
+    const { Content } = await g.render();
+    return { ...g, Content };
+  })
+);
+
+const maps = ['Все карты', ...Array.from(new Set(guides.map((g) => g.data.map)))];
+---
+
+<BaseLayout title="Гайды и тактика CS2">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-border pb-4">
+    <div>
+      <h1 class="text-xl font-extrabold text-white">Гайды и тактика <span class="text-accent">CS2</span></h1>
+      <p class="text-xs text-slate-400 mt-1">Раскидки, командные выходы и разборы позиций по картам.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5" id="map-filter-bar">
+      {maps.map((map, idx) => (
+        <button
+          type="button"
+          data-map={map}
+          class={`map-filter-btn px-2.5 py-1 rounded text-xs font-bold transition-colors ${
+            idx === 0
+              ? 'bg-accent text-bg'
+              : 'bg-surface border border-border text-slate-300 hover:border-accent/60'
+          }`}
+        >
+          {map}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="guides-grid">
+    {renderedGuides.map(({ data, Content }) => (
+      <article
+        data-map={data.map}
+        class="guide-card bg-surface border border-border rounded-lg p-5 flex flex-col"
+      >
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-accent/15 text-accent border border-accent/30">
+              {data.map}
+            </span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/30">
+              {data.category}
+            </span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500">
+            {data.date.toLocaleDateString('ru-RU')}
+          </span>
+        </div>
+
+        <h2 class="text-lg font-bold text-white mb-2">{data.title}</h2>
+        <div class="prose prose-invert prose-sm max-w-none text-slate-300">
+          <Content />
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <script is:inline>
+    const mapBtns = document.querySelectorAll('.map-filter-btn');
+    const cards = document.querySelectorAll('.guide-card');
+
+    mapBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-map');
+        mapBtns.forEach((b) => {
+          b.classList.remove('bg-accent', 'text-bg');
+          b.classList.add('bg-surface', 'border', 'border-border', 'text-slate-300');
+        });
+        btn.classList.add('bg-accent', 'text-bg');
+        btn.classList.remove('bg-surface', 'border', 'border-border', 'text-slate-300');
+
+        cards.forEach((card) => {
+          if (selected === 'Все карты' || card.getAttribute('data-map') === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
