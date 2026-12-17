@@ -86,9 +86,9 @@ export const siteConfig = {
 
   // Настройки Giscus (комментарии и чат сообщества)
   giscus: {
-    repo: 'sh1ft1pro/shiftHQ',
-    repoId: 'R_kgDO_REPLACE_ME',
+    repo: 'sh1ft1pro/ShiftHQ',
+    repoId: 'R_kgDOVccawQ',
     category: 'Announcements',
-    categoryId: 'DIC_kwDO_REPLACE_ME',
+    categoryId: 'DIC_kwDOVccawc4DNutn',
   },
 };
