@@ -24,8 +24,8 @@ const interestingGuides = [...allGuides]
   .slice(0, 4);
 
 // Правая колонка: 4 последних статьи и 4 последних новости
-const latestArticles = allGuides.slice(0, 4);
-const latestNews = allNews.slice(0, 4);
+const latestArticles = allGuides.slice(0, 6);
+const latestNews = allNews.slice(0, 8);
 
 // Стримы: берём самый приоритетный по умолчанию
 const sortedStreams = [...siteConfig.streams.channels].sort((a, b) => b.priority - a.priority);
