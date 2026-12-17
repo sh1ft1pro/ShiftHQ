@@ -1,0 +1,62 @@
+media:
+  input: public/images
+  output: /ShiftHQ/images
+
+content:
+  - name: news
+    label: Новости
+    type: collection
+    path: src/content/news
+    fields:
+      - { name: title, label: Заголовок, type: string, required: true }
+      - { name: date, label: Дата, type: date, required: true }
+      - name: tags
+        label: Теги
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values: ["#Новости", "#Турниры", "#Обновления", "#Инсайды", "#Трансферы"]
+      - { name: hypeScore, label: "Сенсационность (1-100)", type: number, default: 50 }
+      - { name: summary, label: Краткое описание, type: text }
+      - { name: image, label: Обложка, type: image }
+      - { name: body, label: Текст новости, type: rich-text }
+
+  - name: guides
+    label: Гайды
+    type: collection
+    path: src/content/guides
+    fields:
+      - { name: title, label: Заголовок, type: string, required: true }
+      - { name: map, label: Карта, type: string, default: "Общее" }
+      - { name: category, label: Категория, type: string, default: "Тактика" }
+      - name: tags
+        label: Теги
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values: ["#Гайд", "#Раскидки", "#Тактика", "#Настройки"]
+      - { name: hypeScore, label: "Рейтинг интересного", type: number, default: 50 }
+      - { name: date, label: Дата, type: date, required: true }
+      - { name: summary, label: Краткое описание, type: text }
+      - { name: body, label: Текст гайда, type: rich-text }
+
+  - name: downloads
+    label: Downloads
+    type: collection
+    path: src/content/downloads
+    fields:
+      - { name: title, label: Название, type: string, required: true }
+      - { name: fileSize, label: Размер файла, type: string, default: "—" }
+      - { name: map, label: Карта, type: string, default: "Все карты" }
+      - name: tags
+        label: Теги
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values: ["#Демки", "#Гайд", "#ЗаписьСтрима", "#Конфиг"]
+      - { name: downloadUrl, label: Ссылка на скачивание, type: string, required: true }
+      - { name: date, label: Дата, type: date, required: true }
+      - { name: description, label: Описание, type: text }
