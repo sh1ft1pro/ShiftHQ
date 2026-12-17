@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = 'ShiftHQ — киберспортивный портал по Counter-Strike 2: новости, стримы, результаты матчей, тактические гайды и база демок.',
+  description = 'ShiftHQ — киберспортивный портал по Counter-Strike 2.',
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -18,9 +18,9 @@ const navLinks = [
   { label: 'News', href: `${base}/` },
   { label: 'Гайды', href: `${base}/guides` },
   { label: 'Live', href: `${base}/live` },
-  { label: 'Games', href: `${base}/games` },
   { label: 'Downloads', href: `${base}/downloads` },
-  { label: 'Форум', href: `${base}/forum` },
+  { label: 'Сообщество', href: `${base}/community` },
+  { label: 'О проекте', href: `${base}/about` },
 ];
 
 const isActive = (href: string) => {
@@ -42,14 +42,46 @@ const isActive = (href: string) => {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      // Мгновенное применение темы до рендера страницы
+      const savedTheme = localStorage.getItem('shifthq-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+    <style is:global>
+      :root {
+        --bg: #F1F5F9;
+        --surface: #FFFFFF;
+        --surface-hover: #F8FAFC;
+        --border: #E2E8F0;
+        --text-main: #0F172A;
+        --text-muted: #475569;
+      }
+      html.dark {
+        --bg: #0B0E14;
+        --surface: #131720;
+        --surface-hover: #191F2B;
+        --border: #1F2633;
+        --text-main: #F1F5F9;
+        --text-muted: #94A3B8;
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text-main);
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+    </style>
   </head>
-  <body class="bg-bg text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-accent selection:text-bg">
-    <!-- Плашка технических работ -->
+  <body class="font-sans min-h-screen flex flex-col antialiased selection:bg-accent selection:text-black">
+    <!-- Плашка техработ -->
     {siteConfig.maintenance.active && (
-      <div class="bg-accent/15 border-b border-accent/60 text-accent text-xs font-bold tracking-wide py-2 px-4 text-center shadow-[0_0_20px_rgba(245,158,11,0.28)] relative z-40">
+      <div class="bg-accent/15 border-b border-accent/60 text-accent text-xs font-bold tracking-wide py-2 px-4 text-center">
         <span class="inline-flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
           {siteConfig.maintenance.text}
@@ -57,46 +89,31 @@ const isActive = (href: string) => {
       </div>
     )}
 
-    <!-- Верхняя навигационная панель -->
-    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-border">
-      <div class="max-w-[1380px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-4">
-        <!-- Левая часть: Бургер + Логотип -->
-        <div class="flex items-center gap-3 shrink-0">
-          <button
-            id="sidebar-open-btn"
-            type="button"
-            aria-label="Открыть меню профиля"
-            class="p-2 rounded bg-bg border border-border text-slate-300 hover:text-accent hover:border-accent/60 transition-colors"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-
-          <a href={`${base}/`} class="flex items-center gap-2 group">
-            <span class="w-8 h-8 rounded bg-accent text-bg font-black text-sm flex items-center justify-center shadow-[0_0_12px_rgba(245,158,11,0.35)]">
-              SH
-            </span>
-            <div class="leading-tight">
-              <div class="text-white font-extrabold tracking-tight text-base group-hover:text-accent transition-colors">
-                Shift<span class="text-accent">HQ</span>
-              </div>
-              <div class="text-[10px] text-slate-400 uppercase tracking-widest hidden sm:block">
-                CS2 Esports
-              </div>
+    <!-- Верхняя шапка -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-border shadow-sm">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-4">
+        <a href={`${base}/`} class="flex items-center gap-2.5 shrink-0 group">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-orange-600 text-black font-black text-sm flex items-center justify-center shadow-[0_0_16px_rgba(245,158,11,0.35)]">
+            SH
+          </span>
+          <div class="leading-tight">
+            <div class="text-textMain font-black tracking-tight text-base group-hover:text-accent transition-colors">
+              Shift<span class="text-accent">HQ</span>
             </div>
-          </a>
-        </div>
+            <div class="text-[10px] text-textMuted uppercase tracking-widest hidden sm:block">
+              CS2 Esports Portal
+            </div>
+          </div>
+        </a>
 
-        <!-- Центр: Навигация -->
         <nav class="hidden md:flex items-center gap-1 overflow-x-auto">
           {navLinks.map((link) => (
             <a
               href={link.href}
-              class={`px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
+              class={`px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
                 isActive(link.href)
-                  ? 'bg-accent text-bg'
-                  : 'text-slate-300 hover:text-white hover:bg-surfaceHover'
+                  ? 'bg-accent text-black shadow-sm'
+                  : 'text-textMuted hover:text-textMain hover:bg-surfaceHover'
               }`}
             >
               {link.label}
@@ -104,11 +121,21 @@ const isActive = (href: string) => {
           ))}
         </nav>
 
-        <!-- Правая часть: Live-индикатор -->
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Переключатель Тёмная / Светлая тема -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            title="Сменить тему"
+            class="px-2.5 py-1.5 rounded-md bg-bg border border-border text-textMain hover:border-accent text-xs font-bold transition-colors flex items-center gap-1.5"
+          >
+            <span id="theme-icon">☀️</span>
+            <span class="hidden sm:inline" id="theme-label">Светлая</span>
+          </button>
+
           <a
             href={`${base}/live`}
-            class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-cyanAccent/10 border border-cyanAccent/40 text-cyanAccent text-[11px] font-bold uppercase hover:bg-cyanAccent/20 transition-colors"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/40 text-cyanAccent text-[11px] font-bold uppercase hover:bg-cyanAccent/20 transition-colors"
           >
             <span class="w-1.5 h-1.5 rounded-full bg-cyanAccent animate-ping"></span>
             Live
@@ -116,15 +143,15 @@ const isActive = (href: string) => {
         </div>
       </div>
 
-      <!-- Мобильное горизонтальное меню -->
+      <!-- Мобильное меню -->
       <nav class="flex md:hidden items-center gap-1 px-3 pb-2 overflow-x-auto">
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class={`px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${
+            class={`px-2.5 py-1 rounded text-[11px] font-bold uppercase whitespace-nowrap ${
               isActive(link.href)
-                ? 'bg-accent text-bg'
-                : 'bg-bg text-slate-300 border border-border'
+                ? 'bg-accent text-black'
+                : 'bg-bg text-textMuted border border-border'
             }`}
           >
             {link.label}
@@ -133,186 +160,41 @@ const isActive = (href: string) => {
       </nav>
     </header>
 
-    <!-- Затемнение фона при открытии сайдбара -->
-    <div
-      id="sidebar-overlay"
-      class="fixed inset-0 bg-black/70 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200"
-    ></div>
-
-    <!-- Выезжающее слева бургер-меню (Sidebar) -->
-    <aside
-      id="sidebar-drawer"
-      class="fixed top-0 left-0 h-full w-80 max-w-[90vw] bg-surface border-r border-border z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col overflow-y-auto"
-    >
-      <div class="p-4 border-b border-border flex items-center justify-between">
-        <span class="font-extrabold text-white tracking-tight">
-          Профиль <span class="text-accent">{siteConfig.siteName}</span>
-        </span>
-        <button
-          id="sidebar-close-btn"
-          type="button"
-          aria-label="Закрыть меню"
-          class="p-1.5 rounded bg-bg border border-border text-slate-400 hover:text-white"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-4 space-y-5 flex-1">
-        <!-- Блок "Обо мне" -->
-        <div class="bg-bg border border-border rounded-lg p-3.5">
-          <div class="flex items-center gap-3 mb-2.5">
-            <div class="w-11 h-11 rounded bg-accent/15 border border-accent/50 text-accent font-black flex items-center justify-center text-lg">
-              S
-            </div>
-            <div>
-              <div class="text-white font-bold text-sm">{siteConfig.profile.nickname}</div>
-              <div class="text-[11px] text-cyanAccent font-medium">{siteConfig.profile.role}</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed mb-3">
-            {siteConfig.profile.bio}
-          </p>
-          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
-            <a href={siteConfig.profile.socials.twitch} target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded bg-surface border border-border hover:border-purple-500/60 text-center text-slate-200 transition-colors">
-              Twitch
-            </a>
-            <a href={siteConfig.profile.socials.youtube} target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded bg-surface border border-border hover:border-red-500/60 text-center text-slate-200 transition-colors">
-              YouTube
-            </a>
-            <a href={siteConfig.profile.socials.telegram} target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded bg-surface border border-border hover:border-cyanAccent/60 text-center text-slate-200 transition-colors">
-              Telegram
-            </a>
-            <a href={siteConfig.profile.socials.faceit} target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded bg-surface border border-border hover:border-accent/60 text-center text-slate-200 transition-colors">
-              FACEIT
-            </a>
-          </div>
-        </div>
-
-        <!-- Блок "Киберспортивное портфолио" -->
-        <div class="bg-bg border border-border rounded-lg p-3.5 space-y-3">
-          <h3 class="text-[11px] font-bold uppercase tracking-wider text-accent border-b border-border pb-1.5">
-            Киберспортивное портфолио (CS2)
-          </h3>
-
-          <div class="space-y-1.5 text-xs">
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-400">Разрешение:</span>
-              <span class="text-white font-mono">{siteConfig.profile.cs2Settings.resolution}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-400">Сенса:</span>
-              <span class="text-white font-mono text-right">{siteConfig.profile.cs2Settings.sensitivity}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-400">Zoom Sens:</span>
-              <span class="text-white font-mono">{siteConfig.profile.cs2Settings.zoomSensitivity}</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="text-[11px] text-slate-400 mb-1">Код прицела:</div>
-            <div class="flex items-center gap-1.5">
-              <code
-                id="crosshair-code-text"
-                class="flex-1 bg-surface border border-border rounded px-2 py-1.5 text-[10px] font-mono text-cyanAccent truncate"
-              >
-                {siteConfig.profile.cs2Settings.crosshairCode}
-              </code>
-              <button
-                id="copy-crosshair-btn"
-                type="button"
-                class="px-2.5 py-1.5 rounded bg-accent hover:bg-accentHover text-bg text-[10px] font-bold uppercase shrink-0 transition-colors"
-              >
-                Копировать
-              </button>
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-border space-y-1.5 text-xs">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Девайсы</div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-400">Мышь:</span>
-              <span class="text-slate-200 text-right">{siteConfig.profile.devices.mouse}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-400">Клавиатура:</span>
-              <span class="text-slate-200 text-right">{siteConfig.profile.devices.keyboard}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-400">Монитор:</span>
-              <span class="text-slate-200 text-right">{siteConfig.profile.devices.monitor}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Основной контент -->
-    <main class="flex-1 max-w-[1380px] w-full mx-auto px-3 sm:px-4 py-4">
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4">
       <slot />
     </main>
 
-    <!-- Подвал -->
-    <footer class="border-t border-border bg-surface mt-8">
-      <div class="max-w-[1380px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <footer class="border-t border-border bg-surface mt-10">
+      <div class="max-w-[1440px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-textMuted">
         <div>
-          © {new Date().getFullYear()} <span class="text-white font-bold">Shift<span class="text-accent">HQ</span></span> — CS2 Esports Portal.
+          © {new Date().getFullYear()} <span class="text-textMain font-bold">Shift<span class="text-accent">HQ</span></span> — CS2 Esports Media.
         </div>
         <div class="flex items-center gap-4">
           <a href={`${base}/guides`} class="hover:text-accent transition-colors">Гайды</a>
-          <a href={`${base}/games`} class="hover:text-accent transition-colors">Результаты</a>
-          <a href={`${base}/downloads`} class="hover:text-accent transition-colors">Демки</a>
-          <a href={`${base}/forum`} class="hover:text-accent transition-colors">Форум</a>
+          <a href={`${base}/downloads`} class="hover:text-accent transition-colors">Downloads</a>
+          <a href={`${base}/community`} class="hover:text-accent transition-colors">Сообщество</a>
+          <a href={`${base}/about`} class="hover:text-accent transition-colors">О проекте</a>
         </div>
       </div>
     </footer>
 
-    <!-- Скрипт бургер-меню и копирования прицела -->
     <script is:inline>
-      const openBtn = document.getElementById('sidebar-open-btn');
-      const closeBtn = document.getElementById('sidebar-close-btn');
-      const drawer = document.getElementById('sidebar-drawer');
-      const overlay = document.getElementById('sidebar-overlay');
-      const copyBtn = document.getElementById('copy-crosshair-btn');
-      const codeEl = document.getElementById('crosshair-code-text');
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
 
-      function openSidebar() {
-        drawer?.classList.remove('-translate-x-full');
-        overlay?.classList.remove('hidden');
-        requestAnimationFrame(() => overlay?.classList.remove('opacity-0'));
+      function updateThemeUI() {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        if (themeLabel) themeLabel.textContent = isDark ? 'Светлая' : 'Тёмная';
       }
 
-      function closeSidebar() {
-        drawer?.classList.add('-translate-x-full');
-        overlay?.classList.add('opacity-0');
-        setTimeout(() => overlay?.classList.add('hidden'), 200);
-      }
+      updateThemeUI();
 
-      openBtn?.addEventListener('click', openSidebar);
-      closeBtn?.addEventListener('click', closeSidebar);
-      overlay?.addEventListener('click', closeSidebar);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeSidebar();
-      });
-
-      copyBtn?.addEventListener('click', async () => {
-        const text = codeEl?.textContent?.trim();
-        if (!text) return;
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = 'Готово!';
-          copyBtn.classList.add('bg-cyanAccent');
-          setTimeout(() => {
-            copyBtn.textContent = prev;
-            copyBtn.classList.remove('bg-cyanAccent');
-          }, 1800);
-        } catch {
-          copyBtn.textContent = 'Ошибка';
-        }
+      themeBtn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('shifthq-theme', isDark ? 'dark' : 'light');
+        updateThemeUI();
       });
     </script>
   </body>
