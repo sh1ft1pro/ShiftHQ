@@ -40,10 +40,10 @@ export const siteConfig = {
     id: 'poll-2026-top1',
     question: 'Кто заберёт следующий крупный турнир 2027 года?',
     options: [
-      { id: 'spirit', label: 'Team Spirit', baseVotes: 48 },
-      { id: 'vitality', label: 'Team Vitality', baseVotes: 31 },
-      { id: 'furia', label: 'FURIA', baseVotes: 19 },
-      { id: 'mouz', label: 'MOUZ', baseVotes: 15 },
+      { id: 'spirit', label: 'Team Spirit', baseVotes: 0 },
+      { id: 'vitality', label: 'Team Vitality', baseVotes: 0 },
+      { id: 'furia', label: 'FURIA', baseVotes: 0 },
+      { id: 'mouz', label: 'MOUZ', baseVotes: 0 },
     ],
   },
 
@@ -51,11 +51,9 @@ export const siteConfig = {
   streams: {
     mainChannel: 'sh1ft1pro',
     channels: [
-      { name: 'ESL CS', channel: 'esl_csgo', label: 'Tournament', priority: 100 },
-      { name: 'PGL', channel: 'pgl', label: 'Major / Live', priority: 95 },
+      { name: 'ESL CS', channel: 'esl_csgo', label: 'Tournament', priority: 95 },
+      { name: 'PGL', channel: 'pgl', label: 'Major / Live', priority: 100 },
       { name: 'BLAST', channel: 'blastpremier', label: 'Broadcast', priority: 90 },
-      { name: 'donk', channel: 'donk666', label: 'Team Spirit', priority: 85 },
-      { name: 'sh1ro', channel: 'sh1ro', label: 'Team Spirit', priority: 80 },
       { name: 'sh1ft1pro', channel: 'sh1ft1pro', label: 'ShiftHQ', priority: 70 },
     ] as StreamerItem[],
   },
