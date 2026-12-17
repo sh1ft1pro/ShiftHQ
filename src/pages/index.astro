@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const allNews = (await getCollection('news')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const allGuides = (await getCollection('guides')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const allDownloads = (await getCollection('downloads')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const featuredNews = allNews.find((item) => item.data.featured) ?? allNews[0];
+const recommendedGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
+const initialChannel = siteConfig.streams.forcedMajorChannel || siteConfig.streams.mainChannel;
+const filterTags = ['Все', '#Новости', '#Турниры', '#Обновления', '#Блог'];
+
+const recentPosts = [
+  ...allGuides.slice(0, 3).map((g) => ({
+    title: g.data.title,
+    type: 'Гайд',
+    badge: 'text-cyanAccent border-cyanAccent/40 bg-cyanAccent/10',
+    href: `${base}/guides`,
+    date: g.data.date,
+  })),
+  ...allDownloads.slice(0, 2).map((d) => ({
+    title: d.data.title,
+    type: 'Файл',
+    badge: 'text-accent border-accent/40 bg-accent/10',
+    href: `${base}/downloads`,
+    date: d.data.date,
+  })),
+].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+---
+
+<BaseLayout title="News">
+  <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr_270px] gap-4 items-start">
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <aside class="space-y-4 order-2 lg:order-1">
+      {siteConfig.adBanner.active && (
+        <a
+          href={siteConfig.adBanner.link}
+          target="_blank"
+          rel="noopener"
+          class="block bg-surface border border-accent/40 rounded-lg overflow-hidden hover:border-accent transition-colors group"
+        >
+          <div class="h-2 bg-gradient-to-r from-accent via-yellow-400 to-cyanAccent"></div>
+          <div class="p-4">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">
+              Партнерский блок
+            </div>
+            <h3 class="text-sm font-extrabold text-white group-hover:text-accent transition-colors">
+              {siteConfig.adBanner.title}
+            </h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              {siteConfig.adBanner.subtitle}
+            </p>
+            <div class="mt-3 inline-flex items-center text-xs font-bold text-cyanAccent">
+              {siteConfig.adBanner.cta}
+            </div>
+          </div>
+        </a>
+      )}
+
+      {featuredNews && (
+        <div class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="px-3 py-2 border-b border-border bg-bg/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-accent">
+              Новость дня
+            </span>
+            <span class="text-[10px] text-slate-500 font-mono">FEATURED</span>
+          </div>
+          <a href={`${base}/news/${featuredNews.slug}`} class="block group">
+            <div class="aspect-video bg-gradient-to-br from-slate-800 via-bg to-amber-950/50 flex items-center justify-center p-4 border-b border-border">
+              <div class="text-center">
+                <div class="text-2xl font-black tracking-tight text-accent">CS2</div>
+                <div class="text-[10px] font-mono uppercase text-slate-300 mt-1">
+                  {featuredNews.data.tags[0]}
+                </div>
+              </div>
+            </div>
+            <div class="p-3.5">
+              <h2 class="text-sm font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                {featuredNews.data.title}
+              </h2>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-3">
+                {featuredNews.data.summary}
+              </p>
+              <div class="mt-3 text-[11px] text-slate-500 font-mono">
+                {featuredNews.data.date.toLocaleDateString('ru-RU')}
+              </div>
+            </div>
+          </a>
+        </div>
+      )}
+    </aside>
+
+    <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
+    <section class="space-y-4 order-1 lg:order-2 min-w-0">
+      <!-- Live Twitch-блок -->
+      <div class="bg-surface border border-border rounded-lg overflow-hidden">
+        <div class="px-3 py-2 border-b border-border bg-bg/60 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-white">
+              Live Stream: <span id="active-stream-label" class="text-accent">{initialChannel}</span>
+            </span>
+          </div>
+          <a href={`${base}/live`} class="text-[11px] font-bold text-cyanAccent hover:underline">
+            Открыть все стримы →
+          </a>
+        </div>
+
+        <div class="aspect-video w-full bg-black">
+          <iframe
+            id="main-twitch-iframe"
+            src={`https://player.twitch.tv/?channel=${initialChannel}&parent=sh1ft1pro.github.io&parent=localhost&muted=true`}
+            class="w-full h-full"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- 5 мини-карточек стримеров -->
+        <div class="p-2 grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-bg border-t border-border">
+          {siteConfig.streams.backupStreamers.map((streamer) => (
+            <button
+              type="button"
+              data-channel={streamer.channel}
+              class="streamer-switch-btn text-left p-2 rounded bg-surface border border-border hover:border-accent/70 transition-colors group"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold text-white group-hover:text-accent truncate">
+                  {streamer.name}
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+              </div>
+              <div class="text-[10px] text-slate-400 truncate mt-0.5">{streamer.role}</div>
+              <div class="text-[10px] font-mono text-cyanAccent mt-1">{streamer.viewers}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Плотная лента новостей в стиле HLTV -->
+      <div class="bg-surface border border-border rounded-lg overflow-hidden">
+        <div class="px-3 py-2.5 border-b border-border bg-bg/60 flex flex-wrap items-center justify-between gap-2">
+          <h1 class="text-xs font-bold uppercase tracking-wider text-white">
+            Лента новостей
+          </h1>
+          <div class="flex flex-wrap gap-1" id="news-filter-bar">
+            {filterTags.map((tag, idx) => (
+              <button
+                type="button"
+                data-filter={tag}
+                class={`news-filter-btn px-2 py-0.5 rounded text-[11px] font-bold transition-colors ${
+                  idx === 0
+                    ? 'bg-accent text-bg'
+                    : 'bg-surface border border-border text-slate-300 hover:border-accent/60'
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="divide-y divide-border" id="news-feed-list">
+          {allNews.map((item) => (
+            <a
+              href={`${base}/news/${item.slug}`}
+              data-tags={item.data.tags.join(',')}
+              class="news-row flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-surfaceHover transition-colors group"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/15 text-accent border border-accent/30 shrink-0">
+                  {item.data.tags[0] || '#Новости'}
+                </span>
+                <span class="text-sm text-slate-100 font-medium group-hover:text-accent transition-colors truncate">
+                  {item.data.title}
+                </span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 text-[11px] font-mono text-slate-500">
+                <span class="hidden sm:inline">
+                  {item.data.date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' })}
+                </span>
+                <span class="text-slate-400">💬 {item.data.commentsCount}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <aside class="space-y-4 order-3">
+      <!-- Последние посты -->
+      <div class="bg-surface border border-border rounded-lg overflow-hidden">
+        <div class="px-3 py-2 border-b border-border bg-bg/60">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-white">
+            Последние посты
+          </h2>
+        </div>
+        <div class="divide-y divide-border">
+          {recentPosts.map((post) => (
+            <a href={post.href} class="block px-3 py-2.5 hover:bg-surfaceHover transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border ${post.badge}`}>
+                  {post.type}
+                </span>
+                <span class="text-[10px] font-mono text-slate-500">
+                  {post.date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' })}
+                </span>
+              </div>
+              <div class="text-xs font-semibold text-slate-200 leading-snug line-clamp-2">
+                {post.title}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Рекомендуемые статьи -->
+      <div class="bg-surface border border-border rounded-lg overflow-hidden">
+        <div class="px-3 py-2 border-b border-border bg-bg/60">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-cyanAccent">
+            Рекомендуемые статьи
+          </h2>
+        </div>
+        <div class="p-2.5 space-y-2.5">
+          {recommendedGuides.map((guide) => (
+            <a
+              href={`${base}/guides`}
+              class="block p-3 rounded bg-bg border border-border hover:border-cyanAccent/60 transition-colors group"
+            >
+              <div class="flex items-center justify-between text-[10px] mb-1">
+                <span class="font-bold text-accent uppercase">{guide.data.map}</span>
+                <span class="text-slate-500">{guide.data.category}</span>
+              </div>
+              <h3 class="text-xs font-bold text-white group-hover:text-cyanAccent transition-colors leading-snug">
+                {guide.data.title}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Клиентский JS для переключения стримов и фильтрации новостей -->
+  <script is:inline>
+    // Переключение Twitch-канала
+    const iframe = document.getElementById('main-twitch-iframe');
+    const activeLabel = document.getElementById('active-stream-label');
+    const streamBtns = document.querySelectorAll('.streamer-switch-btn');
+
+    streamBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const channel = btn.getAttribute('data-channel');
+        if (!channel || !iframe) return;
+        const host = window.location.hostname || 'localhost';
+        iframe.src = `https://player.twitch.tv/?channel=${channel}&parent=${host}&parent=sh1ft1pro.github.io&parent=localhost&muted=false`;
+        if (activeLabel) activeLabel.textContent = channel;
+
+        streamBtns.forEach((b) => b.classList.remove('border-accent'));
+        btn.classList.add('border-accent');
+      });
+    });
+
+    // Фильтрация ленты новостей по тегам
+    const filterBtns = document.querySelectorAll('.news-filter-btn');
+    const newsRows = document.querySelectorAll('.news-row');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter') || 'Все';
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-accent', 'text-bg');
+          b.classList.add('bg-surface', 'border', 'border-border', 'text-slate-300');
+        });
+        btn.classList.add('bg-accent', 'text-bg');
+        btn.classList.remove('bg-surface', 'border', 'border-border', 'text-slate-300');
+
+        newsRows.forEach((row) => {
+          const tags = (row.getAttribute('data-tags') || '').split(',');
+          if (selected === 'Все' || tags.includes(selected)) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
