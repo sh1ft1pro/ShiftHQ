@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const downloads = (await getCollection('downloads')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Downloads — Демки и конфиги">
+  <div class="mb-5 border-b border-border pb-3">
+    <h1 class="text-xl font-extrabold text-white">База файлов и <span class="text-accent">демок</span></h1>
+    <p class="text-xs text-slate-400 mt-1">Актуальные конфиги CS2, autoexec и POV-демки матчей.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {downloads.map(({ data }) => (
+      <div class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-accent/60 transition-colors">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            {data.tags.map((tag) => (
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/30">
+                {tag}
+              </span>
+            ))}
+            <span class="text-[11px] font-mono text-slate-500 ml-auto">{data.fileSize}</span>
+          </div>
+          <h2 class="text-base font-bold text-white">{data.title}</h2>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">{data.description}</p>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-border">
+          <div class="text-[11px] font-mono text-slate-400">
+            Карта: <span class="text-white">{data.map}</span>
+          </div>
+          <a
+            href={data.downloadUrl}
+            target="_blank"
+            rel="noopener"
+            class="px-3.5 py-1.5 rounded bg-accent hover:bg-accentHover text-bg text-xs font-bold uppercase transition-colors"
+          >
+            Скачать
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
