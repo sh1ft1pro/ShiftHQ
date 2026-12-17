@@ -6,7 +6,7 @@ const newsCollection = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     tags: z.array(z.string()).default(['#Новости']),
-    hypeScore: z.number().default(50), // 1–100: чем выше, тем больше шанс стать «Новостью дня»
+    hypeScore: z.number().default(50),
     summary: z.string().default(''),
     image: z.string().optional(),
     commentsCount: z.number().default(0),
