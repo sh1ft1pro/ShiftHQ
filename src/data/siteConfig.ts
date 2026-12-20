@@ -29,7 +29,7 @@ export const siteConfig = {
     active: true,
     title: 'FACELINE LAUNCHER — Сезон 2026',
     subtitle: 'Матчмейкинг CS2 с ELO-системой, кастомными лобби и другими функциями.',
-    image: '/shiftHQ/FACELINE_banner.jpg', // Вставь путь, например '/shiftHQ/banner.jpg', когда загрузишь в public/
+    image: '/ShiftHQ/images/FACELINE_banner.jpg', // Вставь путь, например '/shiftHQ/banner.jpg', когда загрузишь в public/
     link: 'https://sh1ft1pro.github.io/FACELINE-LAUNCHER/',
     cta: 'Перейти на платформу →',
   },
